@@ -180,16 +180,22 @@ function getTestConfigs(config) {
         }
       })
     },
-
-    // {
-    //   name: 'Bark',
-    //   config: () => ({
-    //     key: {
-    //       token: config.Bark.token,
-    //       baseURL: config.Bark.baseURL
-    //     }
-    //   })
-    // },
+    {
+      name: 'Bark',
+      config: () => ({
+        key: {
+          token: config.Bark.token
+        }
+      })
+    },
+    {
+      name: 'Chanify',
+      config: () => ({
+        key: {
+          token: config.Chanify.token
+        }
+      })
+    },
     {
       name: 'Push',
       config: () => ({
@@ -304,9 +310,6 @@ async function runTests(config, PushApi, outputPath = reportPath) {
       const response = responses.find((entry) => entry.name === name);
       if (!response) return;
       const status = response.result?.status;
-      // Preserve Bark's code 400 exception, including the current wrapped response format.
-      // const barkSuccess = name === 'Bark' &&
-      //   (response.result?.data?.code === 400 || response.result?.extraMessage?.data?.code === 400);
       results.set(name, (status >= 200 && status < 300) ? '✅️成功' : '❌️失败');
     } catch {
       results.set(name, '❌️失败');
